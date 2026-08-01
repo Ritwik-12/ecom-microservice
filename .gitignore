@@ -46,7 +46,7 @@ gradle-app.setting
 ### Operating System Files ###
 .DS_Store
 Thumbs.db
-Desktop.ini
+
 
 ### Configuration & Secrets ###
 .env
