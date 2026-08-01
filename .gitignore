@@ -1,0 +1,56 @@
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### Spring Boot & Java ###
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+
+### Build Tools ###
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+pom.xml.bak
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Keep the wrapper jar so others can build without installing Maven
+!.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+.gradletasknamecache
+gradle-app.setting
+# Keep the wrapper jar so others can build without installing Gradle
+!gradle-wrapper.jar
+
+### Virtual File Systems / Text Editors ###
+*~
+*.swp
+*.tmp
+*.bak
+
+### Operating System Files ###
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+### Configuration & Secrets ###
+.env
+.env.local
+# Un-comment the next lines if you want to block local application properties
+# application-local.properties
+# application-local.yml
