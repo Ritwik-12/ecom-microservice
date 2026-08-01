@@ -1,0 +1,6 @@
+resilience4j:
+  retry:
+    instances:
+      inventoryRetry:
+        maxRetryAttempts: 5
+        waitDuration: 20s

@@ -7,6 +7,7 @@ import com.rb.ecommerce.order_service.entity.Order;
 import com.rb.ecommerce.order_service.entity.OrderItem;
 import com.rb.ecommerce.order_service.entity.OrderStatus;
 import com.rb.ecommerce.order_service.repository.OrderRepository;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -39,7 +40,9 @@ public class OrderService {
      }
 
      @Transactional
+     @Retry(name="inventoryRetry",fallbackMethod = "createOrderFallback")
     public OrderRequestDTO createOrder(OrderRequestDTO orderRequestDTO) {
+         log.info("create order method has been called{}");
        Double totalPrice=  inventoryOpenFeignClient.reduceStock(orderRequestDTO);
        Order orders=modelMapper.map(orderRequestDTO, Order.class);
        for(OrderItem item:orders.getOrderItems()){
@@ -49,5 +52,10 @@ public class OrderService {
        orders.setOrderStatus(OrderStatus.CONFIRMED);
         Order savedOrder=orderRepository.save(orders);
         return modelMapper.map(savedOrder,OrderRequestDTO.class);
+    }
+
+    public OrderRequestDTO createOrderFallback(OrderRequestDTO orderRequestDTO,Throwable throwable){
+            log.error("Fallback occurred due to : {} ",throwable.getMessage());
+            return new OrderRequestDTO();
     }
 }
