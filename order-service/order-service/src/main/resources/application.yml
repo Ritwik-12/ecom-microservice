@@ -4,3 +4,10 @@ resilience4j:
       inventoryRetry:
         maxRetryAttempts: 5
         waitDuration: 20s
+
+  ratelimiter:
+    instances:
+      inventoryRateLimiter:
+        limitRefreshPeriod: 5s
+        limitForPeriod: 1
+        timeoutDuration: 1s
