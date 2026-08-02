@@ -1,3 +1,20 @@
+
+#eableing the actuators
+
+management:
+  health:
+    circuitbreaker:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+
+
 resilience4j:
   retry:
     instances:
@@ -11,3 +28,16 @@ resilience4j:
         limitRefreshPeriod: 5s
         limitForPeriod: 1
         timeoutDuration: 1s
+
+  circuitbreaker:
+    instances:
+      inventoryCircuitBreaker:
+        registerHealthIndicator: true      #Expose the circuit breaker health via the actuator
+        slidingWindowSize: 10              #Size of the sliding window for call recording
+        slidingWindowType: COUNT_BASED     #Use count-based sliding window
+        minimumNumberOfCalls: 10           #Minimum number of calls before calculation failure state
+        failureRateThreshold: 50           # if 50% (5 out of 10) calls fail, the  circuit goes in OPEN STATE
+        waitDurationInOpenState: 20s       #Time the circuit stays OPEN before moving HALF_OPEN
+        permittedNumberOfCallsInHalfOpenState: 3 #Number of test calls in HALF_OPEN state
+        eventConsumerBufferSize: 10           #Buffer size for event logs
+
