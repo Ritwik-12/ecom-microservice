@@ -7,6 +7,7 @@ import com.rb.ecommerce.order_service.entity.Order;
 import com.rb.ecommerce.order_service.entity.OrderItem;
 import com.rb.ecommerce.order_service.entity.OrderStatus;
 import com.rb.ecommerce.order_service.repository.OrderRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
@@ -41,8 +42,9 @@ public class OrderService {
      }
 
      @Transactional
-     @Retry(name="inventoryRetry",fallbackMethod = "createOrderFallback")
-     @RateLimiter(name="inventoryRateLimiter",fallbackMethod = "createOrderFallback")
+    // @Retry(name="inventoryRetry",fallbackMethod = "createOrderFallback")
+    // @RateLimiter(name="inventoryRateLimiter",fallbackMethod = "createOrderFallback")
+     @CircuitBreaker(name="inventoryCircuitBreaker",fallbackMethod ="createOrderFallback" )
     public OrderRequestDTO createOrder(OrderRequestDTO orderRequestDTO) {
          log.info("create order method has been called{}");
        Double totalPrice=  inventoryOpenFeignClient.reduceStock(orderRequestDTO);
