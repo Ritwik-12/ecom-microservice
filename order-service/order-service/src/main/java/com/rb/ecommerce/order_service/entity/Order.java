@@ -25,6 +25,8 @@ public class Order {
 
     private Double totalPrice;
 
+    private String shippingStatus;
+
     @OneToMany(mappedBy = "order",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<OrderItem> orderItems=new ArrayList<>();
 }

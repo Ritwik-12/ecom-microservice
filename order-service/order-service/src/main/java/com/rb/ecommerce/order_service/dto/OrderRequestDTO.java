@@ -12,7 +12,9 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderRequestDTO {
+
     private Long id;
     private List<OrderRequestItemDTO> items;
     private BigDecimal totalPrice;
+    private String shippingStatus;
 }

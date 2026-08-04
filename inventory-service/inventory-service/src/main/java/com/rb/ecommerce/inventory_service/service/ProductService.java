@@ -59,4 +59,18 @@ public class ProductService {
 
        return totalAmount;
     }
+
+    @Transactional
+    public void addStock(OrderRequestDTO orderRequestDTO) {
+
+        log.info("adding back the stock into inventory when order get canclled {}");
+
+         for(OrderRequestItemDTO item:orderRequestDTO.getItems()){
+               Long productId=item.getProductId();
+               Product product=productRepository.findById(productId)
+                       .orElseThrow(()->new RuntimeException("Product not found with the id!"));
+               product.setStock(product.getStock()+item.getQuantity());
+               productRepository.save(product);
+         }
+    }
 }

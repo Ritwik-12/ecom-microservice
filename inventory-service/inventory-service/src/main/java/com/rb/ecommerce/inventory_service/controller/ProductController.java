@@ -61,6 +61,14 @@ public class ProductController {
              return new ResponseEntity<>(totalAmount,HttpStatus.OK);
     }
 
+    @PutMapping("/add-stock")
+    public ResponseEntity<Void> addStock(@RequestBody OrderRequestDTO orderRequestDTO){
+
+        productService.addStock(orderRequestDTO);
+        return new ResponseEntity<>(HttpStatus.OK);
+
+    }
+
 
 
 }

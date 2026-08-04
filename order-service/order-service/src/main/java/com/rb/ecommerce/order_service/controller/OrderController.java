@@ -31,7 +31,7 @@ public class OrderController {
         return new ResponseEntity<>(allOrders, HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{orderId}")
     public ResponseEntity<OrderRequestDTO> getOrderById(@PathVariable Long orderId){
            OrderRequestDTO order= orderService.getOrderById(orderId);
            return new ResponseEntity<>(order,HttpStatus.OK);
@@ -41,5 +41,11 @@ public class OrderController {
     public ResponseEntity<OrderRequestDTO> createOrder(@RequestBody OrderRequestDTO orderRequestDTO){
       OrderRequestDTO orderRequestDTO1=  orderService.createOrder(orderRequestDTO);
       return new ResponseEntity<>(orderRequestDTO1,HttpStatus.OK);
+    }
+
+    @PostMapping("/cancel-order/{orderId}")
+    public ResponseEntity<OrderRequestDTO> cancelOrder(@PathVariable Long orderId){
+        OrderRequestDTO orderRequestDTO1= orderService.cancelOrder(orderId);
+        return new ResponseEntity<>(orderRequestDTO1,HttpStatus.OK);
     }
 }
